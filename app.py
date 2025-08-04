@@ -4,8 +4,9 @@ import uuid
 import json
 import subprocess
 from datetime import datetime
+import threading
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder='static')
 app.secret_key = 'developmentPiece'
 
 DOWNLOADS_DIR = os.path.join(os.path.dirname(__file__), 'downloads')
@@ -30,6 +31,7 @@ def add_to_history(entry):
 
 progress_data = {}
 processes = {}
+progress_lock = threading.Lock()
 
 @app.route("/", methods=["GET", "POST"])
 def index():
@@ -91,11 +93,70 @@ def index():
         except Exception as e:
             progress_data[job_id] = {"status": "error", "error": str(e)}
 
+        thread = threading.Thread(target=start_download, kwargs={
+            "url": url,
+            "download_type": download_type,
+            "resolution": resolution,
+            "audio_format": audio_format,
+            "audio_quality": audio_quality,
+            "video_format": video_format,
+            "job_id": job_id
+        })
+        thread.start()
+
         return redirect(url_for("progress", job_id=job_id))
 
     # GET request
     history = load_history()
     return render_template("index.html", history=history)
+
+def start_download(url, download_type, resolution, audio_format, audio_quality, video_format, job_id):
+    cmd = ["yt-dlp", url]
+
+    if download_type == "video":
+        if resolution != "best":
+            cmd += ["-f", f"bestvideo[ext={video_format}][height<={resolution}]+bestaudio[ext=m4a]"]
+        else:
+            cmd += ["-f", f"bestvideo[ext={video_format}]+bestaudio[ext=m4a]"]
+        cmd += ["--merge-output-format", video_format]
+    elif download_type == "audio":
+        cmd += ["-x", "--audio-format", audio_format, "--audio-quality", audio_quality.replace('k', '')]
+
+    cmd += ["-o", os.path.join(DOWNLOADS_DIR, "%(title)s.%(ext)s")]
+
+    try:
+        process = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        processes[job_id] = process
+
+        while True:
+            line = process.stdout.readline()
+            if not line:
+                break
+
+            # Update progress_data with the current line
+            with progress_lock:
+                progress_data[job_id] = {"status": "downloading", "progress": line.strip()}
+
+            if '[download] Destination:' in line:
+                downloaded_file = line.split('Destination:')[-1].strip()
+                with progress_lock:
+                    progress_data[job_id] = {
+                        "status": "finished",
+                        "filename": os.path.basename(downloaded_file)
+                    }
+                add_to_history({
+                    "title": url,
+                    "type": download_type,
+                    "format": video_format if download_type == "video" else audio_format,
+                    "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+                })
+                break
+
+        process.wait()
+
+    except Exception as e:
+        with progress_lock:
+            progress_data[job_id] = {"status": "error", "error": str(e)}
 
 @app.route("/progress/<job_id>")
 def progress(job_id):
