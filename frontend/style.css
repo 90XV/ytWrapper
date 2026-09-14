@@ -1,0 +1,232 @@
+@font-face {
+  font-family: "Pixelated MS Sans Serif";
+  src: url("https://cdn.jsdelivr.net/gh/jdan/98.css@master/fonts/ms_sans_serif.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Pixelated MS Sans Serif";
+  src: url("https://cdn.jsdelivr.net/gh/jdan/98.css@master/fonts/ms_sans_serif_bold.woff") format("woff");
+  font-weight: bold;
+  font-style: normal;
+}
+
+:root {
+  --surface: #c0c0c0;
+  --button-highlight: #ffffff;
+  --button-face: #dfdfdf;
+  --button-shadow: #808080;
+  --window-frame: #0a0a0a;
+  --dialog-blue: #000080;
+  --dialog-blue-light: #1084d0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Pixelated MS Sans Serif", Tahoma, sans-serif;
+    font-size: 11px;
+    background-color: #008080; /* Classic Win95 desktop color */
+    color: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+}
+
+.window {
+    width: 100%;
+    max-width: 400px;
+    background-color: var(--surface);
+    box-shadow: inset -1px -1px var(--window-frame),
+                inset 1px 1px var(--button-highlight),
+                inset -2px -2px var(--button-shadow),
+                inset 2px 2px var(--button-face);
+    padding: 3px;
+}
+
+.title-bar {
+    background: linear-gradient(90deg, var(--dialog-blue), var(--dialog-blue-light));
+    padding: 3px 2px 3px 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.title-bar-text {
+    font-size: 12px;
+    letter-spacing: 0;
+    margin-left: 2px;
+}
+
+.title-bar-controls {
+    display: flex;
+}
+
+.title-bar-controls button {
+    padding: 0;
+    display: block;
+    min-width: 16px;
+    min-height: 14px;
+    font-weight: bold;
+    font-size: 10px;
+    line-height: 14px;
+    text-align: center;
+}
+
+.window-body {
+    margin: 8px;
+}
+
+header {
+    margin-bottom: 15px;
+}
+
+header h1 {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+header p {
+    font-size: 11px;
+}
+
+.input-section {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 15px;
+}
+
+input[type="text"] {
+    flex: 1;
+    padding: 3px 4px;
+    background-color: #fff;
+    border: none;
+    box-shadow: inset -1px -1px #fff,
+                inset 1px 1px var(--window-frame),
+                inset -2px -2px var(--button-face),
+                inset 2px 2px var(--button-shadow);
+    font-family: "Pixelated MS Sans Serif", Tahoma, sans-serif;
+    font-size: 11px;
+    outline: none;
+}
+
+button {
+    background-color: var(--surface);
+    border: none;
+    box-shadow: inset -1px -1px var(--window-frame),
+                inset 1px 1px var(--button-highlight),
+                inset -2px -2px var(--button-shadow),
+                inset 2px 2px var(--button-face);
+    font-family: "Pixelated MS Sans Serif", Tahoma, sans-serif;
+    font-size: 11px;
+    padding: 4px 10px;
+    cursor: pointer;
+    min-width: 75px;
+}
+
+button:active {
+    box-shadow: inset -1px -1px #fff,
+                inset 1px 1px var(--window-frame),
+                inset -2px -2px var(--button-face),
+                inset 2px 2px var(--button-shadow);
+    padding: 5px 9px 3px 11px; /* shift text when pressed */
+}
+
+button:disabled {
+    color: var(--button-shadow);
+    text-shadow: 1px 1px 0 #fff;
+    cursor: default;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Loading Spinner Text */
+#loading, #download-status {
+    text-align: center;
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.spinner {
+    display: none;
+}
+
+.error {
+    color: #ff0000;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* Video Info Section */
+.thumbnail-container {
+    width: 100%;
+    margin-bottom: 10px;
+    box-shadow: inset -1px -1px #fff,
+                inset 1px 1px var(--window-frame),
+                inset -2px -2px var(--button-face),
+                inset 2px 2px var(--button-shadow);
+    background-color: #000;
+}
+
+.thumbnail-container img {
+    width: 100%;
+    display: block;
+}
+
+#video-title {
+    font-size: 12px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+.options-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.form-group label {
+    font-size: 11px;
+}
+
+select {
+    padding: 3px 4px;
+    background-color: #fff;
+    border: none;
+    box-shadow: inset -1px -1px #fff,
+                inset 1px 1px var(--window-frame),
+                inset -2px -2px var(--button-face),
+                inset 2px 2px var(--button-shadow);
+    font-family: "Pixelated MS Sans Serif", Tahoma, sans-serif;
+    font-size: 11px;
+    outline: none;
+    appearance: menulist;
+}
+
+#download-btn {
+    margin-top: 10px;
+    font-weight: bold;
+    padding: 6px 10px;
+}
+
+#download-btn:active {
+    padding: 7px 9px 5px 11px;
+}
