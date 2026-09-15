@@ -1,0 +1,9 @@
+version: '3.8'
+
+services:
+  mediadown:
+    build: .
+    container_name: mediadown
+    ports:
+      - "4999:4999"
+    restart: unless-stopped

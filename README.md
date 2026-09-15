@@ -42,3 +42,14 @@ A simple, lightweight web wrapper for `yt-dlp` designed for personal use. It fea
    uvicorn backend.main:app --reload
    ```
 5. Open your web browser and navigate to `http://localhost:8000`
+
+### Using Docker (Portable / Home Server)
+
+You can run this application anywhere using Docker, which automatically handles dependencies like `ffmpeg` and Python. This is perfect for hosting on a home server (e.g., accessible via Tailscale).
+
+1. Ensure [Docker](https://docs.docker.com/get-docker/) is installed.
+2. Build and run using Docker Compose:
+   ```bash
+   docker-compose up -d
+   ```
+3. The app will be available at `http://<your-server-ip>:4999`. If you are using Tailscale, simply navigate to your home server's Tailscale IP address and port 4999.
