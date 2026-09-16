@@ -1,4 +1,4 @@
-FROM python:3.9-slim
+FROM python:3.11-slim
 
 # Install ffmpeg for media processing
 RUN apt-get update && \
@@ -10,7 +10,7 @@ WORKDIR /app
 
 # Copy requirements and install dependencies
 COPY backend/requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -U -r requirements.txt
 
 # Copy the rest of the application
 COPY backend/ ./backend/
