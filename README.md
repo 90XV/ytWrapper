@@ -52,4 +52,4 @@ You can run this application anywhere using Docker, which automatically handles 
    ```bash
    docker-compose up -d
    ```
-3. The app will be available at `http://<your-server-ip>:4999`. If you are using Tailscale, simply navigate to your home server's Tailscale IP address and port 4999.
+3. The app will be available at `http://<your-server-ip>:8000`. If you are using Tailscale, simply navigate to your home server's Tailscale IP address and port 8000.
